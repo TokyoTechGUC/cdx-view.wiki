@@ -1,6 +1,7 @@
 # Researcher Registration Workflow
 
 Datasets are ingested through the `registry` CLI (`registry/register.py`), wrapped by `just db-*` shortcuts.
+If you don't have `just` installed, you can replace `just` with `docker compose -f docker-compose.yml --env-file .env`.
 
 `just db-*` commands run against **production** by default.
 Prefix any command with `dev` (e.g. `just dev db-list-datasets`) to run the same command against your local dev stack instead.
