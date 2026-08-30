@@ -16,3 +16,7 @@ The application comes with a CLI (`registry`) tool to automate the preprocessing
 | `client` | [Svelte 5](https://github.com/sveltejs/svelte) / [SvelteKit](https://github.com/sveltejs/kit) frontend, [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) map rendering |
 | `server` | [FastAPI](https://github.com/fastapi/fastapi) backend ([titiler-xarray](https://github.com/developmentseed/titiler-xarray)) serving dataset metadata and map tiles |
 | `registry` | CLI tool for preprocessing and registering datasets |
+
+## Wiki pages
+
+- **[Data Registration](Data-Registration)** — how to get a dataset into the catalog and viewable in the app
