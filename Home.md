@@ -19,4 +19,5 @@ The application comes with a CLI (`registry`) tool to automate the preprocessing
 
 ## Wiki pages
 
+- **[Deployment](Deployment)** — how to stand up a production instance behind Apache
 - **[Data Registration](Data-Registration)** — how to get a dataset into the catalog and viewable in the app
