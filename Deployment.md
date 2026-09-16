@@ -34,13 +34,14 @@ Edit `.env` for your environment:
 | `HOST_SERVER_PORT` | Host port Docker maps the server container to | `8000` |
 | `PUBLIC_API_URL` | URL the browser uses to reach the API — use a relative path when Apache is in front | `/map-data` |
 | `BASE_PATH` | URL path prefix the client is served under | `/map` |
+| `CORS_ALLOW_ORIGINS` | Comma-separated origins the server accepts CORS requests from — only needed if the client isn't same-origin with the server (see below) | (empty) |
 | `COMPOSE_PROJECT_NAME` | Prefix used for container names | `cdx-view` |
 
 > `PUBLIC_API_URL` and `BASE_PATH` are baked into the client at build time for the prod container. Rebuild the containers after changing them.
 
 ### A note on CORS
-- **Same origin as the client (this setup)** — Apache reverse-proxies both `/map` (client) and `/map-data` (server) under one hostname, so from the browser's perspective they're the same origin. Thus, no CORS configuration required.
-- **Different origin** — e.g. the API is on a separate domain/subdomain, or in local dev where the client and server run on different ports. Use the full absolute URL (e.g. `http://localhost:8000`), and configure CORS (`Access-Control-Allow-Origin`) on the server to explicitly allow the client's origin — otherwise the browser blocks the response.
+- **Same origin as the client (this setup)** — Apache reverse-proxies both `/map` (client) and `/map-data` (server) under one hostname, so from the browser's perspective they're the same origin. `PUBLIC_API_URL` can stay a relative path, and `CORS_ALLOW_ORIGINS` can stay empty.
+- **Different origin** — e.g. the client and server are deployed on separate domains/subdomains, or in local dev where they run on different ports. Set `PUBLIC_API_URL` to the server's full absolute URL, and set `CORS_ALLOW_ORIGINS` to the client's origin(s) (e.g. `CORS_ALLOW_ORIGINS=https://app.example.com`) — otherwise the browser blocks the response.
 
 ## 2. Apache configuration
 
